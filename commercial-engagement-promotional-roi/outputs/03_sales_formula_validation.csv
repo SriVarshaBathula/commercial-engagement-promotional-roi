@@ -1,0 +1,5 @@
+"Description","Result"
+"Sales generation formula","rx_volume * 145 * (1 - discount_pct / 100)"
+"Prescription volume is directly used in sales calculation","Yes"
+"Discount percentage is directly used in sales calculation","Yes"
+"Sales regression with these variables is not independent prediction","Yes"

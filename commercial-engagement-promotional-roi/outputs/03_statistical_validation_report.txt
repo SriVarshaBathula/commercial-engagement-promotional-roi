@@ -1,0 +1,106 @@
+COMMERCIAL ENGAGEMENT & PROMOTIONAL ROI ANALYSIS
+SCRIPT 03: STATISTICAL VALIDATION
+================================================
+
+Dataset rows: 4320
+Dataset columns: 13
+Regression observations: 4320
+
+ANOVA: NET SALES ACROSS HCP TIERS
+              Df    Sum Sq   Mean Sq F value Pr(>F)    
+hcp_tier       2 1.725e+12 8.625e+11   17867 <2e-16 ***
+Residuals   4317 2.084e+11 4.827e+07                   
+---
+Signif. codes:  0 ‘***’ 0.001 ‘**’ 0.01 ‘*’ 0.05 ‘.’ 0.1 ‘ ’ 1
+
+TUKEY HSD: HCP TIER COMPARISONS
+  Tukey multiple comparisons of means
+    95% family-wise confidence level
+
+Fit: aov(formula = net_sales_usd ~ hcp_tier, data = tier_data)
+
+$hcp_tier
+                                            diff       lwr       upr
+Tier 2 - Growth-Tier 1 - High Volume   -27594.39 -28201.46 -26987.32
+Tier 3 - Emerging-Tier 1 - High Volume -48807.66 -49414.73 -48200.60
+Tier 3 - Emerging-Tier 2 - Growth      -21213.27 -21820.34 -20606.20
+                                       p adj
+Tier 2 - Growth-Tier 1 - High Volume       0
+Tier 3 - Emerging-Tier 1 - High Volume     0
+Tier 3 - Emerging-Tier 2 - Growth          0
+
+
+ANOVA: NET SALES ACROSS REGIONS
+              Df    Sum Sq   Mean Sq F value Pr(>F)    
+region         3 9.527e+10 3.176e+10   74.57 <2e-16 ***
+Residuals   4316 1.838e+12 4.259e+08                   
+---
+Signif. codes:  0 ‘***’ 0.001 ‘**’ 0.01 ‘*’ 0.05 ‘.’ 0.1 ‘ ’ 1
+
+TUKEY HSD: REGIONAL COMPARISONS
+  Tukey multiple comparisons of means
+    95% family-wise confidence level
+
+Fit: aov(formula = net_sales_usd ~ region, data = region_data)
+
+$region
+                 diff        lwr       upr     p adj
+North-East   9296.399  7005.4866 11587.311 0.0000000
+South-East  12554.007 10280.0045 14828.010 0.0000000
+West-East    5304.290  3021.9422  7586.638 0.0000001
+South-North  3257.609   975.0103  5540.207 0.0014131
+West-North  -3992.109 -6283.0207 -1701.197 0.0000456
+West-South  -7249.717 -9523.7202 -4975.714 0.0000000
+
+
+MULTIPLE LINEAR REGRESSION: PRESCRIPTION VOLUME
+
+Call:
+lm(formula = rx_volume ~ log_rep_calls + log_digital_spend + 
+    discount_pct + competitor_share + region + hcp_tier, data = model_data)
+
+Residuals:
+     Min       1Q   Median       3Q      Max 
+-108.116  -24.605   -0.818   23.141  134.709 
+
+Coefficients:
+                           Estimate Std. Error  t value Pr(>|t|)    
+(Intercept)                459.5839     7.4768   61.468  < 2e-16 ***
+log_rep_calls               11.8195     1.8151    6.512 8.28e-11 ***
+log_digital_spend           13.2217     1.4516    9.108  < 2e-16 ***
+discount_pct                 2.9052     0.1577   18.423  < 2e-16 ***
+competitor_share          -146.4994     7.0980  -20.639  < 2e-16 ***
+regionNorth                 68.9869     1.5605   44.207  < 2e-16 ***
+regionSouth                 95.7653     1.5488   61.831  < 2e-16 ***
+regionWest                  40.1084     1.5552   25.791  < 2e-16 ***
+hcp_tierTier 2 - Growth   -202.7732     1.5361 -132.001  < 2e-16 ***
+hcp_tierTier 3 - Emerging -354.6408     2.2960 -154.463  < 2e-16 ***
+---
+Signif. codes:  0 ‘***’ 0.001 ‘**’ 0.01 ‘*’ 0.05 ‘.’ 0.1 ‘ ’ 1
+
+Residual standard error: 36.12 on 4310 degrees of freedom
+Multiple R-squared:  0.9486,	Adjusted R-squared:  0.9485 
+F-statistic:  8835 on 9 and 4310 DF,  p-value: < 2.2e-16
+
+
+SHAPIRO-WILK RESIDUAL NORMALITY TEST
+
+	Shapiro-Wilk normality test
+
+data:  residual_sample
+W = 0.99634, p-value = 7.981e-09
+
+
+SALES FORMULA AND TARGET LEAKAGE NOTE
+Net sales was generated in Script 01 using prescription
+volume and discount percentage.
+Therefore, a sales regression using these variables
+does not represent independent predictive validation.
+
+The regression uses prescription volume as the outcome
+with diminishing-returns log promotional terms and
+commercial predictors.
+
+Interpretation:
+Results describe statistical associations in a
+synthetic dataset. They do not establish causality.
